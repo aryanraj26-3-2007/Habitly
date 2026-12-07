@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Habitly — Daily Habit Dashboard</title>
+    <meta
+      name="description"
+      content="A clean, responsive daily habit tracker dashboard built with HTML5, CSS3, and Vanilla JavaScript."
+    />
+    <meta property="og:title" content="Habitly — Daily Habit Dashboard" />
+    <meta
+      property="og:description"
+      content="A clean, responsive daily habit tracker dashboard built with HTML5, CSS3, and Vanilla JavaScript."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <!-- Top Navigation Bar -->
+    <header class="top-bar">
+      <div class="container top-bar-inner">
+        <a href="#top" class="brand" aria-label="Habitly Home">
+          <svg
+            class="brand-icon"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="28" height="28" rx="8" fill="#0F766E" />
+            <path
+              d="M8.5 14.5L12.2 18.2L19.8 10.5"
+              stroke="#FFFFFF"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="brand-name">Habitly</span>
+        </a>
+
+        <nav class="top-nav" aria-label="Dashboard sections">
+          <a href="#quote-section" class="nav-link">Inspiration</a>
+          <a href="#summary-section" class="nav-link">Overview</a>
+          <a href="#add-habit-section" class="nav-link">Add Habit</a>
+          <a href="#habits-section" class="nav-link">My Habits</a>
+        </nav>
+
+        <button type="button" id="quick-add-btn" class="btn btn-primary btn-sm">
+          New Habit
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="container main-content">
+      <!-- Dashboard Header: Heading, Date, and Welcome Message -->
+      <section class="dashboard-header" aria-labelledby="dashboard-title">
+        <div class="dashboard-header-text">
+          <p class="date-meta">
+            <time id="current-date" datetime=""></time>
+          </p>
+          <h1 id="dashboard-title" class="dashboard-title">
+            Daily Habit Dashboard
+          </h1>
+          <p id="welcome-message" class="welcome-message">
+            Welcome back. Build momentum with small, consistent daily actions.
+          </p>
+        </div>
+      </section>
+
+      <!-- Daily Motivational Quote Section -->
+      <section
+        id="quote-section"
+        class="quote-card"
+        aria-labelledby="quote-heading"
+      >
+        <div class="quote-header">
+          <h2 id="quote-heading" class="section-kicker">Daily Motivation</h2>
+          <button
+            type="button"
+            id="refresh-quote-btn"
+            class="btn btn-ghost btn-sm"
+            aria-label="Fetch a new motivational quote"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+            <span>New Quote</span>
+          </button>
+        </div>
+        <blockquote class="quote-body">
+          <p id="quote-text" class="quote-text">Loading...</p>
+          <footer id="quote-author" class="quote-author"></footer>
+        </blockquote>
+      </section>
+
+      <!-- Summary Statistics Cards -->
+      <section
+        id="summary-section"
+        class="stats-section"
+        aria-label="Daily habit statistics"
+      >
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-label">Total Habits</span>
+            <strong id="total-habits" class="stat-value">0</strong>
+            <span class="stat-hint">Active daily routines</span>
+          </article>
+
+          <article class="stat-card stat-card-done">
+            <span class="stat-label">Done Today</span>
+            <strong id="done-today" class="stat-value">0</strong>
+            <span class="stat-hint">Completed for today</span>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Remaining Habits</span>
+            <strong id="remaining-habits" class="stat-value">0</strong>
+            <span class="stat-hint">Left to finish today</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Add Habit Section -->
+      <section
+        id="add-habit-section"
+        class="add-habit-card"
+        aria-labelledby="add-habit-heading"
+      >
+        <div class="section-heading-row">
+          <h2 id="add-habit-heading" class="section-title">Add a New Habit</h2>
+          <p class="section-subtitle">
+            Choose an icon, name your habit, and press Enter or click Add Habit.
+          </p>
+        </div>
+
+        <form id="add-habit-form" class="add-habit-form" novalidate>
+          <div class="form-fields">
+            <div class="input-group">
+              <label for="habit-input" class="input-label">Habit Name</label>
+              <input
+                type="text"
+                id="habit-input"
+                class="text-input"
+                placeholder="e.g., Practice JavaScript"
+                maxlength="60"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="habit-desc-input" class="input-label">
+                Short Description <span class="optional-label">(optional)</span>
+              </label>
+              <input
+                type="text"
+                id="habit-desc-input"
+                class="text-input"
+                placeholder="e.g., Complete one coding challenge"
+                maxlength="100"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="emoji-row-wrapper">
+            <span id="emoji-label" class="input-label">Choose an Emoji</span>
+            <div
+              id="emoji-selector"
+              class="emoji-selector"
+              role="group"
+              aria-labelledby="emoji-label"
+            >
+              <button type="button" class="emoji-btn active" data-emoji="📚" aria-pressed="true" title="Books">📚</button>
+              <button type="button" class="emoji-btn" data-emoji="💧" aria-pressed="false" title="Water">💧</button>
+              <button type="button" class="emoji-btn" data-emoji="🏃" aria-pressed="false" title="Exercise">🏃</button>
+              <button type="button" class="emoji-btn" data-emoji="🧘" aria-pressed="false" title="Meditation">🧘</button>
+              <button type="button" class="emoji-btn" data-emoji="💻" aria-pressed="false" title="Coding">💻</button>
+              <button type="button" class="emoji-btn" data-emoji="🎯" aria-pressed="false" title="Focus">🎯</button>
+              <button type="button" class="emoji-btn" data-emoji="🥗" aria-pressed="false" title="Healthy Eating">🥗</button>
+              <button type="button" class="emoji-btn" data-emoji="😴" aria-pressed="false" title="Sleep">😴</button>
+              <button type="button" class="emoji-btn" data-emoji="✍️" aria-pressed="false" title="Journaling">✍️</button>
+              <button type="button" class="emoji-btn" data-emoji="🎨" aria-pressed="false" title="Creativity">🎨</button>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <p
+              id="form-error"
+              class="form-error"
+              role="alert"
+              aria-live="polite"
+              hidden
+            ></p>
+            <button type="submit" id="add-habit-btn" class="btn btn-primary">
+              Add Habit
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Habit Cards Grid Section (populated dynamically via JavaScript) -->
+      <section
+        id="habits-section"
+        class="habits-section"
+        aria-labelledby="habits-heading"
+      >
+        <div class="habits-header">
+          <h2 id="habits-heading" class="section-title">Today's Habits</h2>
+          <p id="habits-summary-line" class="habits-summary-line"></p>
+        </div>
+
+        <div id="habits-grid" class="habits-grid"></div>
+
+        <!-- Friendly Empty State -->
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">🌱</div>
+          <h3 class="empty-title">No habits tracked yet</h3>
+          <p class="empty-description">
+            Start building your daily routine by adding your first habit above.
+          </p>
+          <button type="button" id="empty-add-btn" class="btn btn-primary">
+            Add Your First Habit
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Habitly · Daily Habit Tracker</span>
+        <span aria-hidden="true">·</span>
+        <span>Saved locally in your browser</span>
+      </div>
+    </footer>
+
+    <!-- Confirmation Modal for Deleting a Habit -->
+    <div
+      id="confirm-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-title"
+      aria-describedby="confirm-message"
+      hidden
+    >
+      <div class="modal-dialog">
+        <h3 id="confirm-title" class="modal-title">Delete Habit</h3>
+        <p id="confirm-message" class="modal-message">
+          Are you sure you want to delete this habit?
+        </p>
+        <div class="modal-actions">
+          <button type="button" id="cancel-delete-btn" class="btn btn-secondary">
+            Cancel
+          </button>
+          <button type="button" id="confirm-delete-btn" class="btn btn-danger">
+            Delete Habit
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
