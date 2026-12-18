@@ -52,6 +52,7 @@
         <nav class="top-nav" aria-label="Dashboard sections">
           <a href="#quote-section" class="nav-link">Inspiration</a>
           <a href="#summary-section" class="nav-link">Overview</a>
+          <a href="#insights-section" class="nav-link">Insights</a>
           <a href="#add-habit-section" class="nav-link">Add Habit</a>
           <a href="#habits-section" class="nav-link">My Habits</a>
         </nav>
@@ -144,6 +145,58 @@
         </div>
       </section>
 
+      <!-- Week 3: Live Insights & Weekly Progress Chart Section -->
+      <section
+        id="insights-section"
+        class="insights-card"
+        aria-labelledby="insights-heading"
+      >
+        <div class="insights-header">
+          <div>
+            <h2 id="insights-heading" class="section-title">
+              Weekly Insights &amp; Progress
+            </h2>
+            <p class="section-subtitle">
+              Track your consecutive streaks and completion consistency over the
+              last 7 days.
+            </p>
+          </div>
+        </div>
+
+        <div class="insights-metrics-grid" aria-label="Weekly summary insights">
+          <article class="insight-metric">
+            <span class="insight-label">Best Streak</span>
+            <strong id="best-streak" class="insight-value">0 days</strong>
+            <span class="insight-hint">Highest active streak</span>
+          </article>
+
+          <article class="insight-metric">
+            <span class="insight-label">This Week</span>
+            <strong id="weekly-rate" class="insight-value">0%</strong>
+            <span class="insight-hint">7-day completion rate</span>
+          </article>
+
+          <article class="insight-metric insight-metric-accent">
+            <span class="insight-label">Done Today</span>
+            <strong id="insights-done-today" class="insight-value">0</strong>
+            <span class="insight-hint">Synchronized daily count</span>
+          </article>
+        </div>
+
+        <div class="weekly-chart-wrapper" aria-labelledby="chart-title">
+          <div class="weekly-chart-header">
+            <h3 id="chart-title" class="chart-title">Last 7 Days Completion</h3>
+            <span class="chart-legend">Today highlighted</span>
+          </div>
+          <div
+            id="weekly-chart"
+            class="weekly-chart"
+            role="img"
+            aria-label="Bar chart of daily habit completion percentages over the last 7 days"
+          ></div>
+        </div>
+      </section>
+
       <!-- Add Habit Section -->
       <section
         id="add-habit-section"
@@ -229,13 +282,47 @@
         aria-labelledby="habits-heading"
       >
         <div class="habits-header">
-          <h2 id="habits-heading" class="section-title">Today's Habits</h2>
-          <p id="habits-summary-line" class="habits-summary-line"></p>
+          <div class="habits-title-group">
+            <h2 id="habits-heading" class="section-title">Today's Habits</h2>
+            <p id="habits-summary-line" class="habits-summary-line"></p>
+          </div>
+
+          <div
+            id="habit-filters"
+            class="filter-bar"
+            role="group"
+            aria-label="Filter habits"
+          >
+            <button
+              type="button"
+              class="filter-btn active"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="done"
+              aria-pressed="false"
+            >
+              Done Today
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="pending"
+              aria-pressed="false"
+            >
+              Pending
+            </button>
+          </div>
         </div>
 
         <div id="habits-grid" class="habits-grid"></div>
 
-        <!-- Friendly Empty State -->
+        <!-- Friendly Empty State when no habits exist -->
         <div id="empty-state" class="empty-state" hidden>
           <div class="empty-icon" aria-hidden="true">🌱</div>
           <h3 class="empty-title">No habits tracked yet</h3>
@@ -244,6 +331,20 @@
           </p>
           <button type="button" id="empty-add-btn" class="btn btn-primary">
             Add Your First Habit
+          </button>
+        </div>
+
+        <!-- Friendly Filtered Empty State -->
+        <div id="filtered-empty-state" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">🔍</div>
+          <h3 id="filtered-empty-title" class="empty-title">
+            No matching habits
+          </h3>
+          <p id="filtered-empty-description" class="empty-description">
+            No habits match the selected filter right now.
+          </p>
+          <button type="button" id="reset-filter-btn" class="btn btn-secondary">
+            Show All Habits
           </button>
         </div>
       </section>
