@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Habitly light and dark mode dashboard preview">
+  <defs>
+    <clipPath id="leftClip">
+      <rect x="0" y="0" width="640" height="720" />
+    </clipPath>
+    <clipPath id="rightClip">
+      <rect x="640" y="0" width="640" height="720" />
+    </clipPath>
+    <style>
+      .font-display { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .font-body { font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    </style>
+  </defs>
+
+  <!-- ==================== LEFT HALF: LIGHT MODE ==================== -->
+  <g clip-path="url(#leftClip)">
+    <rect x="0" y="0" width="640" height="720" fill="#F6F8FA" />
+    <!-- Top bar -->
+    <rect x="0" y="0" width="640" height="58" fill="#FFFFFF" />
+    <line x1="0" y1="58" x2="640" y2="58" stroke="#E2E8F0" stroke-width="1" />
+    <rect x="32" y="15" width="28" height="28" rx="8" fill="#0F766E" />
+    <path d="M40.5 29.5L44.2 33.2L51.8 25.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <text x="70" y="34" class="font-display" font-size="16" font-weight="700" fill="#0F172A">Habitly</text>
+    <text x="165" y="33" class="font-body" font-size="12" font-weight="500" fill="#475569">Overview</text>
+    <text x="234" y="33" class="font-body" font-size="12" font-weight="500" fill="#475569">Insights</text>
+    <text x="294" y="33" class="font-body" font-size="12" font-weight="500" fill="#475569">My Habits</text>
+    <rect x="480" y="13" width="32" height="32" rx="8" fill="#F1F5F9" stroke="#E2E8F0" />
+    <path d="M496 22a6 6 0 0 0 6 6 6 6 0 1 1-6-6Z" stroke="#0F172A" stroke-width="1.6" fill="none" />
+    <rect x="520" y="13" width="88" height="32" rx="8" fill="#0F766E" />
+    <text x="564" y="33" text-anchor="middle" class="font-body" font-size="12" font-weight="600" fill="#FFFFFF">New Habit</text>
+
+    <!-- Header text -->
+    <text x="32" y="92" class="font-body" font-size="12" font-weight="600" fill="#0F766E">LIGHT MODE</text>
+    <text x="32" y="120" class="font-display" font-size="24" font-weight="700" fill="#0F172A">Daily Habit Dashboard</text>
+    <text x="32" y="142" class="font-body" font-size="13" fill="#475569">Build momentum with small, consistent daily actions.</text>
+
+    <!-- Stats Row -->
+    <rect x="32" y="162" width="181" height="84" rx="14" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="48" y="186" class="font-body" font-size="12" font-weight="600" fill="#475569">Total Habits</text>
+    <text x="48" y="218" class="font-display" font-size="26" font-weight="700" fill="#0F172A">5</text>
+    <text x="48" y="236" class="font-body" font-size="11" fill="#5A697E">Active daily routines</text>
+
+    <rect x="229" y="162" width="181" height="84" rx="14" fill="#F0FDF4" stroke="#BBF7D0" />
+    <text x="245" y="186" class="font-body" font-size="12" font-weight="600" fill="#15803D">Done Today</text>
+    <text x="245" y="218" class="font-display" font-size="26" font-weight="700" fill="#15803D">3</text>
+    <text x="245" y="236" class="font-body" font-size="11" fill="#5A697E">Completed for today</text>
+
+    <rect x="426" y="162" width="182" height="84" rx="14" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="442" y="186" class="font-body" font-size="12" font-weight="600" fill="#475569">Remaining</text>
+    <text x="442" y="218" class="font-display" font-size="26" font-weight="700" fill="#0F172A">2</text>
+    <text x="442" y="236" class="font-body" font-size="11" fill="#5A697E">Left to finish today</text>
+
+    <!-- Insights & Weekly Chart Card -->
+    <rect x="32" y="264" width="576" height="224" rx="14" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="52" y="294" class="font-display" font-size="16" font-weight="700" fill="#0F172A">Weekly Insights &amp; Progress</text>
+    <text x="52" y="314" class="font-body" font-size="12" fill="#5A697E">Last 7 Days Completion</text>
+    <text x="588" y="314" text-anchor="end" class="font-body" font-size="12" font-weight="600" fill="#0F766E">Today highlighted</text>
+
+    <!-- 7 Bars (Light) -->
+    <!-- Mon 40% -->
+    <text x="86" y="346" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#475569">40%</text>
+    <rect x="68" y="354" width="36" height="92" rx="6" fill="#F1F5F9" />
+    <rect x="71" y="408" width="30" height="35" rx="4" fill="#0D9488" />
+    <text x="86" y="466" text-anchor="middle" class="font-body" font-size="11" fill="#475569">Mon</text>
+    <!-- Tue 60% -->
+    <text x="162" y="346" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#475569">60%</text>
+    <rect x="144" y="354" width="36" height="92" rx="6" fill="#F1F5F9" />
+    <rect x="147" y="391" width="30" height="52" rx="4" fill="#0D9488" />
+    <text x="162" y="466" text-anchor="middle" class="font-body" font-size="11" fill="#475569">Tue</text>
+    <!-- Wed 80% -->
+    <text x="238" y="346" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#475569">80%</text>
+    <rect x="220" y="354" width="36" height="92" rx="6" fill="#F1F5F9" />
+    <rect x="223" y="373" width="30" height="70" rx="4" fill="#0D9488" />
+    <text x="238" y="466" text-anchor="middle" class="font-body" font-size="11" fill="#475569">Wed</text>
+    <!-- Thu 60% -->
+    <text x="314" y="346" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#475569">60%</text>
+    <rect x="296" y="354" width="36" height="92" rx="6" fill="#F1F5F9" />
+    <rect x="299" y="391" width="30" height="52" rx="4" fill="#0D9488" />
+    <text x="314" y="466" text-anchor="middle" class="font-body" font-size="11" fill="#475569">Thu</text>
+    <!-- Fri 100% -->
+    <text x="390" y="346" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#475569">100%</text>
+    <rect x="372" y="354" width="36" height="92" rx="6" fill="#F1F5F9" />
+    <rect x="375" y="357" width="30" height="86" rx="4" fill="#0D9488" />
+    <text x="390" y="466" text-anchor="middle" class="font-body" font-size="11" fill="#475569">Fri</text>
+    <!-- Sat 80% -->
+    <text x="466" y="346" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#475569">80%</text>
+    <rect x="448" y="354" width="36" height="92" rx="6" fill="#F1F5F9" />
+    <rect x="451" y="373" width="30" height="70" rx="4" fill="#0D9488" />
+    <text x="466" y="466" text-anchor="middle" class="font-body" font-size="11" fill="#475569">Sat</text>
+    <!-- Today 60% -->
+    <text x="544" y="346" text-anchor="middle" class="font-body" font-size="11" font-weight="700" fill="#0F766E">60%</text>
+    <rect x="526" y="354" width="36" height="92" rx="6" fill="#F0FDFA" stroke="#99F6E4" />
+    <rect x="529" y="391" width="30" height="52" rx="4" fill="#0F766E" />
+    <text x="544" y="466" text-anchor="middle" class="font-body" font-size="11" font-weight="700" fill="#0F766E">Today</text>
+
+    <!-- Habit Cards (Light) -->
+    <text x="32" y="520" class="font-display" font-size="16" font-weight="700" fill="#0F172A">Today's Habits</text>
+    <rect x="374" y="498" width="234" height="32" rx="8" fill="#F1F5F9" stroke="#E2E8F0" />
+    <rect x="378" y="502" width="54" height="24" rx="5" fill="#0F766E" />
+    <text x="405" y="518" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#FFFFFF">All</text>
+    <text x="478" y="518" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#475569">Done Today</text>
+    <text x="564" y="518" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#475569">Pending</text>
+
+    <!-- Card 1 Completed -->
+    <rect x="32" y="544" width="280" height="142" rx="14" fill="#F0FDF4" stroke="#BBF7D0" />
+    <rect x="50" y="562" width="40" height="40" rx="10" fill="#DCFCE7" />
+    <text x="70" y="588" text-anchor="middle" font-size="20">📚</text>
+    <text x="102" y="578" class="font-display" font-size="14" font-weight="700" fill="#15803D">Reading books</text>
+    <text x="102" y="596" class="font-body" font-size="11" fill="#475569">Completed today</text>
+    <text x="102" y="614" class="font-body" font-size="11" font-weight="600" fill="#B45309">🔥 3 days streak</text>
+    <rect x="50" y="634" width="166" height="36" rx="8" fill="#15803D" />
+    <text x="133" y="656" text-anchor="middle" class="font-body" font-size="12" font-weight="600" fill="#FFFFFF">Completed ✓</text>
+    <rect x="224" y="634" width="70" height="36" rx="8" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="259" y="656" text-anchor="middle" class="font-body" font-size="12" font-weight="600" fill="#B91C1C">Delete</text>
+
+    <!-- Card 2 Pending -->
+    <rect x="328" y="544" width="280" height="142" rx="14" fill="#FFFFFF" stroke="#E2E8F0" />
+    <rect x="346" y="562" width="40" height="40" rx="10" fill="#F1F5F9" />
+    <text x="366" y="588" text-anchor="middle" font-size="20">💻</text>
+    <text x="398" y="578" class="font-display" font-size="14" font-weight="700" fill="#0F172A">Learning JavaScript</text>
+    <text x="398" y="596" class="font-body" font-size="11" fill="#5A697E">Not completed yet</text>
+    <text x="398" y="614" class="font-body" font-size="11" font-weight="600" fill="#B45309">🔥 1 day streak</text>
+    <rect x="346" y="634" width="166" height="36" rx="8" fill="#F1F5F9" stroke="#CBD5E1" />
+    <text x="429" y="656" text-anchor="middle" class="font-body" font-size="12" font-weight="600" fill="#0F172A">Complete</text>
+    <rect x="520" y="634" width="70" height="36" rx="8" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="555" y="656" text-anchor="middle" class="font-body" font-size="12" font-weight="600" fill="#B91C1C">Delete</text>
+  </g>
+
+  <!-- ==================== RIGHT HALF: DARK MODE ==================== -->
+  <g clip-path="url(#rightClip)">
+    <rect x="640" y="0" width="640" height="720" fill="#0B1220" />
+    <!-- Top bar -->
+    <rect x="640" y="0" width="640" height="58" fill="#0B1220" />
+    <line x1="640" y1="58" x2="1280" y2="58" stroke="#233352" stroke-width="1" />
+    <rect x="672" y="15" width="28" height="28" rx="8" fill="#14B8A6" />
+    <path d="M680.5 29.5L684.2 33.2L691.8 25.5" stroke="#0B1220" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <text x="710" y="34" class="font-display" font-size="16" font-weight="700" fill="#E6EDF7">Habitly</text>
+    <text x="805" y="33" class="font-body" font-size="12" font-weight="500" fill="#B4C2D6">Overview</text>
+    <text x="874" y="33" class="font-body" font-size="12" font-weight="500" fill="#B4C2D6">Insights</text>
+    <text x="934" y="33" class="font-body" font-size="12" font-weight="500" fill="#B4C2D6">My Habits</text>
+    <rect x="1120" y="13" width="32" height="32" rx="8" fill="#1C2D4D" stroke="#233352" />
+    <circle cx="1136" cy="29" r="5" stroke="#E6EDF7" stroke-width="1.6" fill="none" />
+    <rect x="1160" y="13" width="88" height="32" rx="8" fill="#14B8A6" />
+    <text x="1204" y="33" text-anchor="middle" class="font-body" font-size="12" font-weight="600" fill="#0B1220">New Habit</text>
+
+    <!-- Header text -->
+    <text x="672" y="92" class="font-body" font-size="12" font-weight="600" fill="#2DD4BF">DARK MODE</text>
+    <text x="672" y="120" class="font-display" font-size="24" font-weight="700" fill="#E6EDF7">Daily Habit Dashboard</text>
+    <text x="672" y="142" class="font-body" font-size="13" fill="#B4C2D6">System detection, saved preferences, and smooth transitions.</text>
+
+    <!-- Stats Row (Dark) -->
+    <rect x="672" y="162" width="181" height="84" rx="14" fill="#14213A" stroke="#233352" />
+    <text x="688" y="186" class="font-body" font-size="12" font-weight="600" fill="#B4C2D6">Best Streak</text>
+    <text x="688" y="218" class="font-display" font-size="26" font-weight="700" fill="#E6EDF7">3 days</text>
+    <text x="688" y="236" class="font-body" font-size="11" fill="#90A2BD">Highest active streak</text>
+
+    <rect x="869" y="162" width="181" height="84" rx="14" fill="#14213A" stroke="#233352" />
+    <text x="885" y="186" class="font-body" font-size="12" font-weight="600" fill="#B4C2D6">This Week</text>
+    <text x="885" y="218" class="font-display" font-size="26" font-weight="700" fill="#E6EDF7">69%</text>
+    <text x="885" y="236" class="font-body" font-size="11" fill="#90A2BD">7-day completion rate</text>
+
+    <rect x="1066" y="162" width="182" height="84" rx="14" fill="#12303D" stroke="#1E6B6D" />
+    <text x="1082" y="186" class="font-body" font-size="12" font-weight="600" fill="#2DD4BF">Done Today</text>
+    <text x="1082" y="218" class="font-display" font-size="26" font-weight="700" fill="#2DD4BF">3</text>
+    <text x="1082" y="236" class="font-body" font-size="11" fill="#90A2BD">Synchronized count</text>
+
+    <!-- Insights & Weekly Chart Card (Dark) -->
+    <rect x="672" y="264" width="576" height="224" rx="14" fill="#14213A" stroke="#233352" />
+    <text x="692" y="294" class="font-display" font-size="16" font-weight="700" fill="#E6EDF7">Weekly Insights &amp; Progress</text>
+    <text x="692" y="314" class="font-body" font-size="12" fill="#90A2BD">Last 7 Days Completion</text>
+    <text x="1228" y="314" text-anchor="end" class="font-body" font-size="12" font-weight="600" fill="#2DD4BF">Today highlighted</text>
+
+    <!-- 7 Bars (Dark) -->
+    <text x="726" y="346" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#B4C2D6">40%</text>
+    <rect x="708" y="354" width="36" height="92" rx="6" fill="#1C2D4D" />
+    <rect x="711" y="408" width="30" height="35" rx="4" fill="#2DD4BF" />
+    <text x="726" y="466" text-anchor="middle" class="font-body" font-size="11" fill="#B4C2D6">Mon</text>
+
+    <text x="802" y="346" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#B4C2D6">60%</text>
+    <rect x="784" y="354" width="36" height="92" rx="6" fill="#1C2D4D" />
+    <rect x="787" y="391" width="30" height="52" rx="4" fill="#2DD4BF" />
+    <text x="802" y="466" text-anchor="middle" class="font-body" font-size="11" fill="#B4C2D6">Tue</text>
+
+    <text x="878" y="346" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#B4C2D6">80%</text>
+    <rect x="860" y="354" width="36" height="92" rx="6" fill="#1C2D4D" />
+    <rect x="863" y="373" width="30" height="70" rx="4" fill="#2DD4BF" />
+    <text x="878" y="466" text-anchor="middle" class="font-body" font-size="11" fill="#B4C2D6">Wed</text>
+
+    <text x="954" y="346" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#B4C2D6">60%</text>
+    <rect x="936" y="354" width="36" height="92" rx="6" fill="#1C2D4D" />
+    <rect x="939" y="391" width="30" height="52" rx="4" fill="#2DD4BF" />
+    <text x="954" y="466" text-anchor="middle" class="font-body" font-size="11" fill="#B4C2D6">Thu</text>
+
+    <text x="1030" y="346" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#B4C2D6">100%</text>
+    <rect x="1012" y="354" width="36" height="92" rx="6" fill="#1C2D4D" />
+    <rect x="1015" y="357" width="30" height="86" rx="4" fill="#2DD4BF" />
+    <text x="1030" y="466" text-anchor="middle" class="font-body" font-size="11" fill="#B4C2D6">Fri</text>
+
+    <text x="1106" y="346" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#B4C2D6">80%</text>
+    <rect x="1088" y="354" width="36" height="92" rx="6" fill="#1C2D4D" />
+    <rect x="1091" y="373" width="30" height="70" rx="4" fill="#2DD4BF" />
+    <text x="1106" y="466" text-anchor="middle" class="font-body" font-size="11" fill="#B4C2D6">Sat</text>
+
+    <text x="1184" y="346" text-anchor="middle" class="font-body" font-size="11" font-weight="700" fill="#2DD4BF">60%</text>
+    <rect x="1166" y="354" width="36" height="92" rx="6" fill="#12303D" stroke="#1E6B6D" />
+    <rect x="1169" y="391" width="30" height="52" rx="4" fill="#14B8A6" />
+    <text x="1184" y="466" text-anchor="middle" class="font-body" font-size="11" font-weight="700" fill="#2DD4BF">Today</text>
+
+    <!-- Habit Cards (Dark) -->
+    <text x="672" y="520" class="font-display" font-size="16" font-weight="700" fill="#E6EDF7">Today's Habits</text>
+    <rect x="1014" y="498" width="234" height="32" rx="8" fill="#1C2D4D" stroke="#233352" />
+    <rect x="1018" y="502" width="54" height="24" rx="5" fill="#14B8A6" />
+    <text x="1045" y="518" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#0B1220">All</text>
+    <text x="1118" y="518" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#B4C2D6">Done Today</text>
+    <text x="1204" y="518" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#B4C2D6">Pending</text>
+
+    <!-- Card 1 Completed (Dark) -->
+    <rect x="672" y="544" width="280" height="142" rx="14" fill="#102C2E" stroke="#1E6B5A" />
+    <rect x="690" y="562" width="40" height="40" rx="10" fill="#16423D" />
+    <text x="710" y="588" text-anchor="middle" font-size="20">💧</text>
+    <text x="742" y="578" class="font-display" font-size="14" font-weight="700" fill="#6EE7B7">Drinking water</text>
+    <text x="742" y="596" class="font-body" font-size="11" fill="#6EE7B7">Completed today</text>
+    <text x="742" y="614" class="font-body" font-size="11" font-weight="600" fill="#FCD34D">🔥 3 days streak</text>
+    <rect x="690" y="634" width="166" height="36" rx="8" fill="#10B981" />
+    <text x="773" y="656" text-anchor="middle" class="font-body" font-size="12" font-weight="600" fill="#062118">Completed ✓</text>
+    <rect x="864" y="634" width="70" height="36" rx="8" fill="#14213A" stroke="#233352" />
+    <text x="899" y="656" text-anchor="middle" class="font-body" font-size="12" font-weight="600" fill="#FCA5A5">Delete</text>
+
+    <!-- Card 2 Pending (Dark) -->
+    <rect x="968" y="544" width="280" height="142" rx="14" fill="#14213A" stroke="#233352" />
+    <rect x="986" y="562" width="40" height="40" rx="10" fill="#1C2D4D" />
+    <text x="1006" y="588" text-anchor="middle" font-size="20">🧘</text>
+    <text x="1038" y="578" class="font-display" font-size="14" font-weight="700" fill="#E6EDF7">Meditation</text>
+    <text x="1038" y="596" class="font-body" font-size="11" fill="#90A2BD">Not completed yet</text>
+    <text x="1038" y="614" class="font-body" font-size="11" font-weight="600" fill="#FCD34D">🔥 2 days streak</text>
+    <rect x="986" y="634" width="166" height="36" rx="8" fill="#1C2D4D" stroke="#32476F" />
+    <text x="1069" y="656" text-anchor="middle" class="font-body" font-size="12" font-weight="600" fill="#E6EDF7">Complete</text>
+    <rect x="1160" y="634" width="70" height="36" rx="8" fill="#14213A" stroke="#233352" />
+    <text x="1195" y="656" text-anchor="middle" class="font-body" font-size="12" font-weight="600" fill="#FCA5A5">Delete</text>
+  </g>
+
+  <!-- Center divider -->
+  <line x1="640" y1="0" x2="640" y2="720" stroke="#14B8A6" stroke-width="2" />
+</svg>

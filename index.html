@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>Habitly — Daily Habit Dashboard</title>
     <meta
       name="description"
@@ -21,14 +22,42 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
       rel="stylesheet"
     />
+    <!-- Apply saved or system theme before stylesheet loads to prevent flashing -->
+    <script>
+      (function () {
+        var THEME_KEY = "habitly_theme_v1";
+        var theme = "light";
+        try {
+          var saved = localStorage.getItem(THEME_KEY);
+          if (saved === "dark" || saved === "light") {
+            theme = saved;
+          } else if (
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+          ) {
+            theme = "dark";
+          }
+        } catch (error) {
+          if (
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+          ) {
+            theme = "dark";
+          }
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
     <link rel="stylesheet" href="style.css" />
     <script defer src="script.js"></script>
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <!-- Top Navigation Bar -->
     <header class="top-bar">
       <div class="container top-bar-inner">
-        <a href="#top" class="brand" aria-label="Habitly Home">
+        <a href="#main-content" class="brand" aria-label="Habitly home">
           <svg
             class="brand-icon"
             width="28"
@@ -37,10 +66,10 @@
             fill="none"
             aria-hidden="true"
           >
-            <rect width="28" height="28" rx="8" fill="#0F766E" />
+            <rect class="brand-icon-bg" width="28" height="28" rx="8" />
             <path
+              class="brand-icon-check"
               d="M8.5 14.5L12.2 18.2L19.8 10.5"
-              stroke="#FFFFFF"
               stroke-width="2.4"
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -57,13 +86,118 @@
           <a href="#habits-section" class="nav-link">My Habits</a>
         </nav>
 
-        <button type="button" id="quick-add-btn" class="btn btn-primary btn-sm">
-          New Habit
-        </button>
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="btn btn-icon theme-toggle-btn"
+            aria-label="Switch to dark mode"
+            aria-pressed="false"
+            title="Switch to dark mode"
+          >
+            <svg
+              class="theme-icon icon-moon"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg
+              class="theme-icon icon-sun"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+
+          <button type="button" id="quick-add-btn" class="btn btn-primary btn-sm">
+            New Habit
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="btn btn-icon mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            title="Open navigation menu"
+          >
+            <svg
+              class="menu-icon icon-open"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+            <svg
+              class="menu-icon icon-close"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
       </div>
+
+      <nav
+        id="mobile-nav"
+        class="mobile-nav"
+        aria-label="Mobile dashboard sections"
+        hidden
+      >
+        <div class="container mobile-nav-inner">
+          <a href="#quote-section" class="mobile-nav-link">Inspiration</a>
+          <a href="#summary-section" class="mobile-nav-link">Overview</a>
+          <a href="#insights-section" class="mobile-nav-link">Insights</a>
+          <a href="#add-habit-section" class="mobile-nav-link">Add Habit</a>
+          <a href="#habits-section" class="mobile-nav-link">My Habits</a>
+        </div>
+      </nav>
     </header>
 
-    <main id="top" class="container main-content">
+    <main id="main-content" class="container main-content">
       <!-- Dashboard Header: Heading, Date, and Welcome Message -->
       <section class="dashboard-header" aria-labelledby="dashboard-title">
         <div class="dashboard-header-text">
@@ -145,7 +279,7 @@
         </div>
       </section>
 
-      <!-- Week 3: Live Insights & Weekly Progress Chart Section -->
+      <!-- Live Insights & Weekly Progress Chart -->
       <section
         id="insights-section"
         class="insights-card"
@@ -247,16 +381,16 @@
               role="group"
               aria-labelledby="emoji-label"
             >
-              <button type="button" class="emoji-btn active" data-emoji="📚" aria-pressed="true" title="Books">📚</button>
-              <button type="button" class="emoji-btn" data-emoji="💧" aria-pressed="false" title="Water">💧</button>
-              <button type="button" class="emoji-btn" data-emoji="🏃" aria-pressed="false" title="Exercise">🏃</button>
-              <button type="button" class="emoji-btn" data-emoji="🧘" aria-pressed="false" title="Meditation">🧘</button>
-              <button type="button" class="emoji-btn" data-emoji="💻" aria-pressed="false" title="Coding">💻</button>
-              <button type="button" class="emoji-btn" data-emoji="🎯" aria-pressed="false" title="Focus">🎯</button>
-              <button type="button" class="emoji-btn" data-emoji="🥗" aria-pressed="false" title="Healthy Eating">🥗</button>
-              <button type="button" class="emoji-btn" data-emoji="😴" aria-pressed="false" title="Sleep">😴</button>
-              <button type="button" class="emoji-btn" data-emoji="✍️" aria-pressed="false" title="Journaling">✍️</button>
-              <button type="button" class="emoji-btn" data-emoji="🎨" aria-pressed="false" title="Creativity">🎨</button>
+              <button type="button" class="emoji-btn active" data-emoji="📚" aria-label="Books" aria-pressed="true" title="Books">📚</button>
+              <button type="button" class="emoji-btn" data-emoji="💧" aria-label="Water" aria-pressed="false" title="Water">💧</button>
+              <button type="button" class="emoji-btn" data-emoji="🏃" aria-label="Exercise" aria-pressed="false" title="Exercise">🏃</button>
+              <button type="button" class="emoji-btn" data-emoji="🧘" aria-label="Meditation" aria-pressed="false" title="Meditation">🧘</button>
+              <button type="button" class="emoji-btn" data-emoji="💻" aria-label="Coding" aria-pressed="false" title="Coding">💻</button>
+              <button type="button" class="emoji-btn" data-emoji="🎯" aria-label="Focus" aria-pressed="false" title="Focus">🎯</button>
+              <button type="button" class="emoji-btn" data-emoji="🥗" aria-label="Healthy Eating" aria-pressed="false" title="Healthy Eating">🥗</button>
+              <button type="button" class="emoji-btn" data-emoji="😴" aria-label="Sleep" aria-pressed="false" title="Sleep">😴</button>
+              <button type="button" class="emoji-btn" data-emoji="✍️" aria-label="Journaling" aria-pressed="false" title="Journaling">✍️</button>
+              <button type="button" class="emoji-btn" data-emoji="🎨" aria-label="Creativity" aria-pressed="false" title="Creativity">🎨</button>
             </div>
           </div>
 
@@ -383,5 +517,8 @@
         </div>
       </div>
     </div>
+
+    <!-- Live region for screen-reader feedback -->
+    <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   </body>
 </html>
